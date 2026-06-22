@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: davidgrisales
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: shopping_list
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    ports:
+      - 5434:5432
+
+
+# Connect command: docker compose exec db psql -U davidgrisales -d shopping_list
