@@ -1,19 +1,25 @@
-// import {Icon} from 'react-icons-kit';
-// import {eye} from 'react-icons-kit/feather/eye';
+import Icon from 'react-icons-kit';
+import eye from 'react-icons-kit/fa/eye'
+import {eyeSlash} from 'react-icons-kit/fa/eyeSlash'
 // import {eyeOff} from 'react-icons-kit/feather/eyeOff';
+import { useState } from 'react';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import {FaBeer} from 'react-icons/fa';
+
 
 function SignUpForm() {
-    // const [type, setType] = useState('password');
-    // const [icon, setIcon] = useState(eyeOff);
-    // const handlePasswordToggle = () => {
-    //     if (type === 'password') {
-    //         setIcon(eye);
-    //         setType('text');
-    //     } else {
-    //         setIcon(eyeOff);
-    //         setType('password');
-    //     }
-    // }
+    const [type, setType] = useState('password');
+    const [icon, setIcon] = useState(eyeSlash);
+    const [passwordVisible, setPasswordVisible] = useState(false);
+    const handlePasswordToggle = () => {
+            if (type === 'password') {
+                setType('text');
+                setPasswordVisible(true);
+            } else {
+                setType('password');
+                setPasswordVisible(false);
+            }
+        };
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -57,31 +63,52 @@ function SignUpForm() {
                 name="userEmail" 
                 required 
                 id="email-input" 
-                autocomplete="email"
+                autoComplete="email"
                 />
 
                 <label htmlFor="password-input">Password</label>
-                <input 
-                type="password" 
+                {/* <input 
+                type={type} 
                 id="password-input" 
                 name="userPassword" 
                 required id="password-input"
-                minlength="8"
+                minLength="8"
                 />
 
-                {/* <span onClick={handlePasswordToggle}>
-                    <Icon className="absolute mr-10" icon={icon} size={25}/>
+                <span onClick={handlePasswordToggle} style={{ cursor: 'pointer', marginLeft: '8px' }}>
+                        {passwordVisible ? <FaEye size={20} /> : <FaEyeSlash size={20} />}
                 </span> */}
+
+                <div className="password-field">
+    <input
+      type={passwordVisible ? "text" : "password"}
+      id="password-input"
+      name="userPassword"
+      required
+      minLength="8"
+      autoComplete="current-password"
+    />
+
+    <button
+      type="button"
+      className="password-toggle"
+      onClick={handlePasswordToggle}
+      aria-label={passwordVisible ? "Hide password" : "Show password"}
+      aria-pressed={passwordVisible}
+    >
+      {passwordVisible ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+    </button>
+  </div>
 
                 <label htmlFor="confirm-password-input">Confirm Password</label>
                 <input 
-                type="password" 
+                type={type} 
                 id="confirm-password-input" 
                 name="userConfirmPassword" 
                 required 
-                id="confirm-password-input"
-                minlength="8"
+                minLength="8"
                 />
+                
                 <button>Sign Up</button>
             </form>
         </div>
